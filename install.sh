@@ -44,11 +44,49 @@ if [ -n "$U" ] && [ "$U" != root ]; then
         echo "$U is already in group dialout."
     else
         usermod -aG dialout "$U"
-        echo
-        echo ">>> Added $U to group dialout. LOG OUT AND LOG IN AGAIN before using lorachat. <<<"
+        echo "Added $U to group dialout."
     fi
 else
     echo "Run this with sudo from your own account, so it can add you to group dialout."
+fi
+
+# ---- check list ----
+echo
+echo "Check:"
+ok()  { echo "  OK    $1"; }
+bad() { echo "  TODO  $1"; }
+[ -x /usr/local/bin/lorachat ] && ok "program /usr/local/bin/lorachat" || bad "program missing"
+[ -f /usr/share/applications/lorachat.desktop ] && ok "menu entry" || bad "menu entry missing"
+[ -f /etc/udev/rules.d/99-lorachat.rules ] && ok "ModemManager rule" || bad "ModemManager rule missing"
+if dpkg -s brltty 2>/dev/null | grep -q '^Status: install ok installed'; then
+    bad "brltty still installed (Heltec port may vanish): sudo apt remove brltty"
+else
+    ok "brltty not installed"
+fi
+if [ -n "$U" ] && [ "$U" != root ]; then
+    if getent group dialout | cut -d: -f4 | tr ',' '\n' | grep -qx "$U"; then
+        ok "$U is in group dialout"
+    else
+        bad "$U is not in group dialout"
+    fi
+fi
+found=
+for p in /dev/ttyACM* /dev/ttyUSB*; do
+    [ -e "$p" ] || continue
+    found=1
+    g=$(stat -c %G "$p"); m=$(stat -c %a "$p")
+    [ "$g" = dialout ] && ok "radio port $p (group $g, mode $m)" || bad "$p belongs to group $g, not dialout"
+done
+[ -n "$found" ] || echo "  --    no radio plugged in now (fine)"
+# Is dialout already active in the shell that ran sudo? Walk up to the first
+# process that is not root's.
+pp=$PPID
+while [ "$pp" -gt 1 ] && [ "$(ps -o uid= -p "$pp" | tr -d ' ')" = 0 ]; do
+    pp=$(ps -o ppid= -p "$pp" | tr -d ' ')
+done
+if [ -n "$U" ] && [ "$U" != root ] && [ "$pp" -gt 1 ] && ! ps -o supgrp= -p "$pp" | grep -qw dialout; then
+    echo
+    echo ">>> LOG OUT AND LOG IN AGAIN so that group dialout is active, then start lorachat. <<<"
 fi
 
 echo

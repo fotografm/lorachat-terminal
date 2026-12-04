@@ -35,11 +35,15 @@ Download and unpack (no git needed), then run the installer:
 
 ```
 cd ~/Downloads
-wget https://github.com/fotografm/lorachat-terminal/archive/refs/heads/main.tar.gz -O lorachat-terminal.tar.gz
-tar xzf lorachat-terminal.tar.gz
+wget https://github.com/fotografm/lorachat-terminal/archive/main.tar.gz
+tar xzf main.tar.gz
 cd lorachat-terminal-main
 sudo ./install.sh
 ```
+
+No GitHub account is needed. At the end the installer prints a check list
+(program, menu entry, ModemManager rule, brltty, group dialout, radio port)
+with OK or what to do.
 
 **Then log out and log in again** (only the first time), so that the new
 group membership below is active.
@@ -103,7 +107,7 @@ lorachat sends to the radio when it starts.
 
 | Message / problem | Fix |
 |---|---|
-| `no permission to open /dev/tty...` | you are not in group dialout yet: run the installer, then log out and in |
+| `no permission to open /dev/tty...` | you are not in group dialout yet: run the installer, then log out and in. Check with `groups` (dialout must be listed) |
 | `... is in use (another lorachat or picocom?)` | close the other program (another lorachat window, picocom, Arduino serial monitor) |
 | "No radio found" | check the cable (some only charge), plug in, press r; `ls /dev/ttyACM* /dev/ttyUSB*` |
 | Heltec: `/dev/ttyUSB0` appears and vanishes | brltty is still installed: `sudo apt remove brltty` |
