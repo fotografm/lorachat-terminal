@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=lorachat
+GenericName=LoRa chat
+Comment=Chat over LoRa with a Heltec V3 or XIAO ESP32S3 running the lorachat firmware
+Exec=lorachat --pause
+Icon=lorachat
+Terminal=true
+Categories=Network;Chat;HamRadio;
+Keywords=LoRa;chat;Heltec;XIAO;radio;

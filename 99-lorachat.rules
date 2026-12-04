@@ -1,0 +1,10 @@
+# /etc/udev/rules.d/99-lorachat.rules - installed by lorachat-terminal's install.sh
+#
+# ModemManager probes new USB serial ports by sending AT commands. The lorachat
+# firmware would take those as typed text and could transmit them as a chat
+# message, so ModemManager must leave the two lorachat radios alone.
+#
+# XIAO ESP32S3 + Wio-SX1262 (Espressif USB JTAG/serial)
+ATTRS{idVendor}=="303a", ATTRS{idProduct}=="1001", ENV{ID_MM_DEVICE_IGNORE}="1"
+# Heltec WiFi LoRa 32 V3 (Silicon Labs CP2102)
+ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", ENV{ID_MM_DEVICE_IGNORE}="1"
