@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""lorachat - terminal for a Heltec V3 or XIAO ESP32S3 + Wio-SX1262 running the
+"""lorachat - terminal for a Heltec V3, V4.2 or XIAO ESP32S3 + Wio-SX1262 running the
 lorachat firmware (github.com/fotografm/lorachat), for a Linux laptop or desktop.
 
 Usage: lorachat            ask which radio (serial port) to use, then chat
@@ -30,7 +30,7 @@ EXIT = b"\x1b_lcx;EXIT\x1b\\"
 
 # USB vendor:product -> board name
 BOARDS = {
-    ("303a", "1001"): "XIAO ESP32S3 + Wio-SX1262 (Espressif USB JTAG/serial)",
+    ("303a", "1001"): "XIAO ESP32S3, Heltec V4.2 or Station G2 (Espressif USB)",
     ("10c4", "ea60"): "Heltec V3 (Silicon Labs CP2102)",
 }
 

@@ -4,6 +4,7 @@ A terminal program for chatting over LoRa from a **Linux laptop or desktop**
 (Linux Mint 22, Ubuntu 24.04, Debian 12/13) with a radio plugged in by USB:
 
 - a **Heltec WiFi LoRa 32 V3**, or
+- a **Heltec WiFi LoRa 32 V4.2**, or
 - a **Seeed XIAO ESP32S3 & Wio-SX1262 kit**,
 
 running the **lorachat firmware** from
@@ -23,7 +24,7 @@ everyone on the same settings can read every message.
 ## What you need
 
 - Linux Mint 22.x (or Ubuntu/Debian) with Python 3 (already installed on Mint)
-- a Heltec V3 or XIAO ESP32S3 + Wio-SX1262 **with the lorachat firmware
+- a Heltec V3, V4.2 or XIAO ESP32S3 + Wio-SX1262 **with the lorachat firmware
   already flashed** (see the lorachat repository) and an 868 MHz antenna
 - a USB cable that carries data, not only power
 
@@ -68,7 +69,7 @@ in a terminal. It always asks which radio to use first:
 
 ```
 lorachat: choose the radio
-  1) /dev/ttyACM0       XIAO ESP32S3 + Wio-SX1262 (Espressif USB JTAG/serial)
+  1) /dev/ttyACM0       XIAO ESP32S3, Heltec V4.2 or Station G2 (Espressif USB)
   2) /dev/ttyUSB0       Heltec V3 (Silicon Labs CP2102)
   r) rescan    q) quit
 Choice [1]:
@@ -76,8 +77,9 @@ Choice [1]:
 
 - **Enter** takes the first entry, or type its number.
 - **r** looks again (plug the radio in first), **q** quits.
-- The radios are recognised by their USB IDs: the XIAO is always a
-  `/dev/ttyACM` port, the Heltec a `/dev/ttyUSB` port. Other USB serial
+- The radios are recognised by their USB IDs: the Heltec V3 is a
+  `/dev/ttyUSB` port; the XIAO, the Heltec V4.2 and the BQ Station G2 are
+  `/dev/ttyACM` ports with the same USB ID, so the list cannot tell them apart. Other USB serial
   devices are listed too, marked "not a known lorachat radio".
 - `lorachat /dev/ttyACM0` skips the question and opens that port directly.
 
